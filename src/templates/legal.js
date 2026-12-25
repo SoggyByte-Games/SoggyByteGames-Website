@@ -191,7 +191,7 @@ const PAGES = {
     description: 'How the mobile game Swish Happens handles personal data.',
     final: true,
     body: (f) => `
-<p class="legal__lede">Swish Happens is published by ${f.studio} (Barkın Ali Lüküslü). This policy covers the game only, not this website. Questions and requests: ${f.contact}. <a href="#turkce" lang="tr">Türkçe metin aşağıda.</a></p>
+<p class="legal__lede">Swish Happens is published by ${f.studio} (Asiye Nur Aslan). This policy covers the game only, not this website. Questions and requests: ${f.contact}. <a href="#turkce" lang="tr">Türkçe metin aşağıda.</a></p>
 
 <h2 id="summary">In short</h2>
 <p>The game does not ask for your real name, email or phone number. Your progress is stored on your phone, with a copy on the server. The data below is processed for saving, rankings, purchases and ads.</p>
@@ -231,7 +231,7 @@ const PAGES = {
 
 <section class="prose" lang="tr">
 <h2 id="turkce">Swish Happens Gizlilik Politikası</h2>
-<p>Swish Happens’ı ${f.studio} (Barkın Ali Lüküslü) yayınlar. Bu metin yalnızca oyunu kapsar, bu web sitesini kapsamaz. Sorular ve talepler için: ${f.contact}.</p>
+<p>Swish Happens’ı ${f.studio} (Asiye Nur Aslan) yayınlar. Bu metin yalnızca oyunu kapsar, bu web sitesini kapsamaz. Sorular ve talepler için: ${f.contact}.</p>
 
 <h2>Kısaca</h2>
 <p>Oyun senden gerçek ad, e-posta veya telefon istemez. İlerlemen telefonunda durur, bir kopyası sunucuda saklanır. Kayıt, sıralama, satın alma ve reklamlar için aşağıdaki veriler işlenir.</p>
