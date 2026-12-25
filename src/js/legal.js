@@ -4,7 +4,7 @@
  */
 import { scrollToTop } from './scroll.js';
 
-const LEGAL_PATH = /\/(privacy|terms|intellectual-property|cookies)\/(index\.html)?$/;
+const LEGAL_PATH = /\/(privacy|terms|intellectual-property|cookies|swish-happens-privacy)\/(index\.html)?$/;
 
 export function initLegal() {
   if (!document.querySelector('.legal')) return;
