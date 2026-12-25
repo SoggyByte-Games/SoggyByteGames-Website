@@ -6,6 +6,7 @@ export const LEGAL_PAGES = [
   { slug: 'terms', label: 'Terms of Use' },
   { slug: 'intellectual-property', label: 'IP & Copyright' },
   { slug: 'cookies', label: 'Cookie Policy' },
+  { slug: 'swish-happens-privacy', label: 'Swish Happens Privacy' },
 ];
 
 /** Inline boot script: marks JS support before first paint so reveal states never flash. */

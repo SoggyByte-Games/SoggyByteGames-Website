@@ -46,7 +46,7 @@ const css = readFileSync(TMP + 'bundle/main.css', 'utf8');
 // 3. Inline everything into each page.
 const pages = [
   { src: 'index.html', depth: 0, main: true },
-  ...['privacy', 'terms', 'intellectual-property', 'cookies'].map((p) => ({ src: `${p}/index.html`, depth: 1 })),
+  ...['privacy', 'terms', 'intellectual-property', 'cookies', 'swish-happens-privacy'].map((p) => ({ src: `${p}/index.html`, depth: 1 })),
 ];
 for (const p of pages) {
   let html = readFileSync(TMP + 'rel/' + p.src, 'utf8')
@@ -60,7 +60,7 @@ for (const p of pages) {
     .replace('</body>', () => `<script>${js}</script>\n</body>`);
   const up = p.depth ? '../' : '';
   html = html
-    .replace(/href="(?:\.\.?\/)+(privacy|terms|intellectual-property|cookies)\/"/g, (_, s) => `href="${up}${s}/index.html"`)
+    .replace(/href="(?:\.\.?\/)+(privacy|terms|intellectual-property|cookies|swish-happens-privacy)\/"/g, (_, s) => `href="${up}${s}/index.html"`)
     .replace(/href="\.\/(#[^"]*)?"/g, (_, h = '') => `href="${up}${h}"`)
     .replace(/src="(?:\.\.?\/)+(media\/[^"]+)"/g, (_, rel) => {
       const ext = rel.split('.').pop().toLowerCase();

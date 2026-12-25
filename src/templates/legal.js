@@ -184,6 +184,92 @@ const PAGES = {
 <p>Questions: ${f.contact}.</p>
 <p class="legal__date">Effective date: ${f.effective}</p>`,
   },
+  // The mobile game's own policy, linked from its store page and from the game's settings.
+  // Change it whenever the game starts processing something new (text source: docs/GIZLILIK.md in the game's repository).
+  'swish-happens-privacy': {
+    title: 'Swish Happens Privacy Policy',
+    description: 'How the mobile game Swish Happens handles personal data.',
+    final: true,
+    body: (f) => `
+<p class="legal__lede">Swish Happens is published by ${f.studio} (Asiye Nur Aslan). This policy covers the game only, not this website. Questions and requests: ${f.contact}. <a href="#turkce" lang="tr">Türkçe metin aşağıda.</a></p>
+
+<h2 id="summary">In short</h2>
+<p>The game does not ask for your real name, email or phone number. Your progress is stored on your phone, with a copy on the server. The data below is processed for saving, rankings, purchases and ads.</p>
+
+<h2 id="data">What data, and why</h2>
+<ul>
+  <li><strong>Random player ID.</strong> To recognise you on the leaderboard and read the daily reward clock from the server. Processed by Unity.</li>
+  <li><strong>The nickname you choose, score, number of baskets and round time.</strong> For leaderboards and filtering out fake scores. Processed by Unity.</li>
+  <li><strong>Your game progress: level, coins, gems, unlocked items, tasks and statistics.</strong> To bring it back if your phone breaks or the save is lost. Processed by Unity.</li>
+  <li><strong>Whether your phone’s region is set to Türkiye.</strong> For the Türkiye leaderboard. Processed by Unity.</li>
+  <li><strong>Purchase record and a hashed summary of it.</strong> To deliver the item and stop a purchase being used twice. Processed by Google Play and Unity.</li>
+  <li><strong>Advertising ID, IP address, device information and ad interactions.</strong> To show and measure ads and prevent abuse. Processed by Unity LevelPlay, Unity Ads and Google AdMob.</li>
+</ul>
+<p>Your nickname and score are <strong>visible to everyone</strong> on the leaderboard. Do not use your real name as a nickname. We never see your card details; Google Play takes the payment.</p>
+<p>Your progress, choices and settings are stored on your phone. The latest progress is also kept on the server, together with the other save if you once chose between two. If your phone’s backup is on, they may also be backed up to your Google account.</p>
+<p>Provider policies: <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>.</p>
+
+<h2 id="ads">Ad choices</h2>
+<p>Where the law requires it, you are asked before any ad is shown. You can change your answer in Settings &gt; Ad choices. You can also delete your advertising ID in Android settings.</p>
+
+<h2 id="delete">Deleting your data</h2>
+<ul>
+  <li><strong>In the game:</strong> Settings &gt; Delete my data. This deletes the progress on your phone and on the server, and your online account. It cannot be undone.</li>
+  <li><strong>If you removed the game:</strong> write to ${f.contact} with your nickname and best score.</li>
+</ul>
+<p>After deletion your score stays on the leaderboard without a name. The hashed summary of a purchase is kept with the random player ID to prevent reuse.</p>
+
+<h2 id="rights">Your rights</h2>
+<p>Depending on where you live (including under GDPR and KVKK), you can ask to access, correct or delete your data, or object to its use. Write to us. You can also contact your local data protection authority. Providers may process data in other countries.</p>
+
+<h2 id="children">Children</h2>
+<p>The game is not aimed at children under 13. If you think a child’s data was collected, write to us and we will delete it.</p>
+
+<h2 id="changes">Changes</h2>
+<p>If this text changes, the new version appears on this page with a new date.</p>
+<p class="legal__date">Last updated: 25 December 2026</p>
+
+<section class="prose" lang="tr">
+<h2 id="turkce">Swish Happens Gizlilik Politikası</h2>
+<p>Swish Happens’ı ${f.studio} (Asiye Nur Aslan) yayınlar. Bu metin yalnızca oyunu kapsar, bu web sitesini kapsamaz. Sorular ve talepler için: ${f.contact}.</p>
+
+<h2>Kısaca</h2>
+<p>Oyun senden gerçek ad, e-posta veya telefon istemez. İlerlemen telefonunda durur, bir kopyası sunucuda saklanır. Kayıt, sıralama, satın alma ve reklamlar için aşağıdaki veriler işlenir.</p>
+
+<h2>Hangi veriler, neden</h2>
+<ul>
+  <li><strong>Rastgele oyuncu kimliği.</strong> Seni sıralamada tanımak ve günlük ödül saatini sunucudan almak için. İşleyen: Unity.</li>
+  <li><strong>Seçtiğin takma ad, skor, basket sayısı ve tur süresi.</strong> Sıralama ve hileli skoru ayıklamak için. İşleyen: Unity.</li>
+  <li><strong>Oyun ilerlemen: seviye, coin, gem, açtıkların, görevlerin ve istatistiklerin.</strong> Telefonun bozulursa veya kayıt kaybolursa geri getirmek için. İşleyen: Unity.</li>
+  <li><strong>Telefonun bölge ayarının Türkiye olup olmadığı.</strong> Türkiye sıralaması için. İşleyen: Unity.</li>
+  <li><strong>Satın alma kaydı ve onun şifrelenmiş özeti.</strong> Ürünü teslim etmek ve aynı satın almanın iki kez kullanılmasını önlemek için. İşleyen: Google Play ve Unity.</li>
+  <li><strong>Reklam kimliği, IP adresi, cihaz bilgisi ve reklam etkileşimi.</strong> Reklam göstermek, ölçmek ve kötüye kullanımı önlemek için. İşleyen: Unity LevelPlay, Unity Ads ve Google AdMob.</li>
+</ul>
+<p>Takma adın ve skorun sıralamada <strong>herkese görünür</strong>. Takma ad olarak gerçek adını kullanma. Kart bilgilerini biz görmeyiz, ödemeyi Google Play alır.</p>
+<p>İlerlemen, seçimlerin ve ayarların telefonunda saklanır. İlerlemenin son hali, iki farklı kayıttan birini seçtiysen öbürü de, sunucuda durur. Telefonunun yedekleme ayarı açıksa Google hesabına da yedeklenebilir.</p>
+<p>Hizmet sağlayıcıların politikaları: <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>.</p>
+
+<h2>Reklam izni</h2>
+<p>Yasanın gerektirdiği bölgelerde reklamdan önce iznin sorulur. Kararını Ayarlar &gt; Reklam izni bölümünden değiştirebilirsin. Android ayarlarından reklam kimliğini de silebilirsin.</p>
+
+<h2>Verilerini silmek</h2>
+<ul>
+  <li><strong>Oyundan:</strong> Ayarlar &gt; Verilerimi sil. Telefondaki ve sunucudaki ilerlemen ile çevrimiçi hesabın silinir. Bu işlem geri alınamaz.</li>
+  <li><strong>Oyunu kaldırdıysan:</strong> ${f.contact} adresine takma adını ve en iyi skorunu yaz.</li>
+</ul>
+<p>Silmeden sonra skorun sıralamada adsız kalır. Satın almanın şifrelenmiş özeti, tekrar kullanımını önlemek için rastgele oyuncu kimliğiyle birlikte saklanır.</p>
+
+<h2>Haklarına dair</h2>
+<p>Yaşadığın yerin yasasına göre (KVKK ve GDPR dahil) verilerine erişmeyi, düzeltilmesini, silinmesini isteyebilir veya işlenmesine itiraz edebilirsin. Bize yaz. Yerel veri koruma kurumuna da başvurabilirsin. Hizmet sağlayıcılar verileri başka ülkelerde işleyebilir.</p>
+
+<h2>Çocuklar</h2>
+<p>Oyun 13 yaşından küçüklere yönelik değildir. Bir çocuğun verisinin toplandığını düşünüyorsan bize yaz, sileriz.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu metin değişirse yeni hali bu sayfada, yeni tarihle yayınlanır.</p>
+<p class="legal__date">Son güncelleme: 25 Aralık 2026</p>
+</section>`,
+  },
 };
 
 export function legalMeta(slug) {
@@ -200,7 +286,7 @@ export function legalPage(cfg, base, slug) {
         l.slug === slug ? ' aria-current="page"' : ''
       }>${l.label}</a></li>`,
   ).join('');
-  const draft = cfg.legal.draft
+  const draft = cfg.legal.draft && !page.final
     ? `<div class="legal__draft" role="note"><strong>Draft — not yet reviewed.</strong> This page is a working draft prepared for legal review. Highlighted items still need to be confirmed.</div>`
     : '';
   return `<article class="legal" aria-labelledby="legal-title">
