@@ -37,6 +37,11 @@ Set `games[0].steamUrl` to the real store URL. The locked "Coming soon" block is
 live link automatically. While it is empty, the block is plain text: not a link, not a button,
 not focusable, and announced to screen readers as "coming soon".
 
+### Turning on the Google Play and App Store links
+
+Set `googlePlayUrl` and `appStoreUrl` on the Swish Happens entry in `games`. Each one works like
+the Steam link and can be switched on separately.
+
 ### Adding team members, news, socials
 
 Fill `team`, `news` or `social` in `site.config.js`. The Team and News sections and their menu

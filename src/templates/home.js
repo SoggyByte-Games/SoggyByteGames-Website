@@ -6,7 +6,7 @@ import {
   extAttrs,
   externalIcon,
   arrowIcon,
-  lockIcon,
+  storeCta,
 } from './util.js';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -164,28 +164,7 @@ function team(cfg) {
 </section>`;
 }
 
-function steamCta(game) {
-  const url = safeUrl(game.steamUrl);
-  if (url) {
-    return `<a class="steam steam--live" href="${esc(url)}" ${extAttrs}>
-      <span class="steam__label">Steam</span>
-      <span class="steam__state">View ${esc(game.title)} on Steam${externalIcon}</span>
-      <span class="visually-hidden"> (opens in a new tab)</span>
-    </a>`;
-  }
-  // Locked state: deliberately not a link or a button, so it can never be activated.
-  return `<div class="steam steam--locked" data-steam-locked>
-      <p class="visually-hidden">${esc(game.title)} on Steam: coming soon. The store page is not available yet.</p>
-      <div class="steam__inner" aria-hidden="true">
-        <span class="steam__label">Steam</span>
-        <span class="steam__state">${lockIcon}Store page</span>
-        <span class="steam__blur">${esc(game.title)}</span>
-      </div>
-      <div class="steam__tape" aria-hidden="true">
-        <div class="steam__tape-track" data-tape>${'<span>Coming soon</span>'.repeat(8)}</div>
-      </div>
-    </div>`;
-}
+const steamCta = (game) => storeCta({ title: game.title, store: 'Steam', state: 'Store page', url: game.steamUrl });
 
 /** width/height attributes when the config knows the image size (prevents layout shift). */
 const dims = (w, h) => (w > 0 && h > 0 ? ` width="${Number(w)}" height="${Number(h)}"` : '');
@@ -279,7 +258,7 @@ function sideGame(g, i) {
   return `<li class="side-game" data-reveal>
     <article id="${esc(g.slug)}" aria-labelledby="${esc(g.slug)}-title">
       <div class="side-game__art${isMobile ? ' side-game__art--phone' : ''}" aria-hidden="true">
-        <div class="side-game__screen"><span class="side-game__num">${n}</span></div>
+        <div class="side-game__screen">${g.shot ? `<img src="/${esc(g.shot)}" alt="" loading="lazy" decoding="async" width="648" height="1152" />` : `<span class="side-game__num">${n}</span>`}</div>
         <p class="side-game__tape">${g.title ? 'Coming soon' : 'Reveal soon'}</p>
       </div>
       <div class="side-game__body">
@@ -290,6 +269,7 @@ function sideGame(g, i) {
           ${platform ? `<div><dt>Platform</dt><dd>${esc(platform)}</dd></div>` : ''}
           <div><dt>Status</dt><dd><span class="pulse" aria-hidden="true"></span>${esc(g.status || 'In development')}</dd></div>
         </dl>
+        ${g.page ? `<a class="btn btn--light side-game__link" href="{{base}}${esc(g.page)}"><span class="btn__fill" aria-hidden="true"></span>See the game<span class="visually-hidden">: ${esc(g.title)}</span>${arrowIcon}</a>` : ''}
       </div>
     </article>
   </li>`;

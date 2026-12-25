@@ -17,6 +17,11 @@ for (const g of cfg.games) {
   if ((g.platforms || []).includes('PC')) {
     need(g.steamUrl, `games[${g.slug}].steamUrl — Steam store URL (CTA stays "Coming soon" until set)`);
   }
+  if (g.page) {
+    need(g.googlePlayUrl, `games[${g.slug}].googlePlayUrl — Google Play URL (stays "Coming soon" until set)`);
+    need(g.appStoreUrl, `games[${g.slug}].appStoreUrl — App Store URL (stays "Coming soon" until set)`);
+    continue;
+  }
   need(g.media?.keyArt || g.media?.trailerMp4, `games[${g.slug}].media — approved key art or trailer`);
 }
 need(cfg.team.length, 'team — verified team members (section hidden until added)');
