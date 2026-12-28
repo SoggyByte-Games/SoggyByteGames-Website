@@ -258,8 +258,8 @@ function sideGame(g, i) {
   return `<li class="side-game" data-reveal>
     <article id="${esc(g.slug)}" aria-labelledby="${esc(g.slug)}-title">
       <div class="side-game__art${isMobile ? ' side-game__art--phone' : ''}" aria-hidden="true">
-        <div class="side-game__screen">${g.shot ? `<img src="/${esc(g.shot)}" alt="" loading="lazy" decoding="async" width="648" height="1152" />` : `<span class="side-game__num">${n}</span>`}</div>
-        <p class="side-game__tape">${g.title ? 'Coming soon' : 'Reveal soon'}</p>
+        <div class="side-game__screen${g.shot ? ' side-game__screen--shot' : ''}">${g.shot ? `<img src="/${esc(g.shot)}" alt="" loading="lazy" decoding="async" width="648" height="1152" />` : `<span class="side-game__num">${n}</span>`}</div>
+        <p class="side-game__tape${g.shot ? ' side-game__tape--low' : ''}">${g.title ? 'Coming soon' : 'Reveal soon'}</p>
       </div>
       <div class="side-game__body">
         <p class="game__index"><span aria-hidden="true">P—${n}</span>${g.genre ? `<span class="game__genre">${esc(g.genre)}</span>` : ''}</p>

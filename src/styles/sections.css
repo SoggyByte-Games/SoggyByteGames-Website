@@ -1502,12 +1502,62 @@
   justify-items: center;
   gap: clamp(2rem, 6vw, 6rem);
 }
-.swish-wheel__copy {
+.swish-wheel__copy,
+.swish-wheel__controls {
   width: 100%;
 }
 .swish-wheel__art {
   width: min(100%, 27rem);
+  cursor: pointer;
+}
+.swish-wheel__art svg {
+  width: 100%;
   height: auto;
+}
+.swish-wheel__art .is-winner image {
+  animation: swish-pop 0.32s ease-out;
+}
+@keyframes swish-pop {
+  50% { transform: scale(1.15); }
+}
+.swish-wheel__result {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5.5rem;
+  margin-top: 1rem;
+  color: var(--paper-2);
+  line-height: 1.45;
+}
+.swish-wheel__result img {
+  width: 4.5rem;
+  height: auto;
+}
+.swish-wheel__result strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+@media (min-width: 900px) {
+  .swish-wheel {
+    row-gap: 2rem;
+  }
+  .swish-wheel__copy {
+    align-self: end;
+  }
+  .swish-wheel__art {
+    grid-area: 1 / 2 / span 2;
+  }
+  .swish-wheel__controls {
+    align-self: start;
+  }
+}
+/* Without JavaScript nothing spins and no court can be picked. */
+html:not(.js) .swish-wheel__controls,
+html:not(.js) .swish-courts__hint {
+  display: none;
 }
 .swish-text {
   margin-top: 1.5rem;
@@ -1531,6 +1581,12 @@
   color: var(--paper-2);
   line-height: 1.45;
 }
+.swish-skills li.is-on {
+  border-top-color: var(--accent);
+}
+.swish-skills li.is-on .swish-skills__name {
+  color: var(--accent);
+}
 .swish-skills img {
   width: 100%;
   height: auto;
@@ -1548,9 +1604,48 @@
   border-width: 5px;
   border-radius: 1.75rem;
 }
-.swish-courts figcaption {
+.swish-court {
+  width: 100%;
+  text-align: left;
+}
+.swish-court__name {
+  display: block;
   margin-top: 1rem;
   font-weight: 700;
+}
+.swish-court[aria-pressed='true'] .phone {
+  outline: 3px solid var(--accent);
+}
+.swish-court[aria-pressed='true'] .swish-court__name {
+  color: var(--accent);
+}
+/* The picked court repaints the page: floor colours, with the hoop as the accent. */
+body.page-game {
+  transition: background-color 0.6s var(--ease-out);
+}
+body[data-court='night'] {
+  --ink: #14180a;
+  --ink-2: #1c210f;
+  --ink-3: #2a3017;
+  --accent: #b8f03c;
+}
+body[data-court='twilight'] {
+  --ink: #07141d;
+  --ink-2: #0d1d29;
+  --ink-3: #162c3b;
+  --accent: #55c6ff;
+}
+body[data-court='sunset'] {
+  --ink: #210e05;
+  --ink-2: #2c1409;
+  --ink-3: #3e1f10;
+  --accent: #ff7a4a;
+}
+body[data-court='neon'] {
+  --ink: #170a22;
+  --ink-2: #20102f;
+  --ink-3: #301a44;
+  --accent: #ff6fd0;
 }
 .swish-more {
   margin-top: 3rem;
@@ -1558,7 +1653,7 @@
 @media (max-width: 899px) {
   .swish-hero,
   .swish-wheel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   /* Courts become a swipeable strip that runs to the screen edge. */
   .swish-courts {
@@ -1577,10 +1672,17 @@
 }
 
 /* Home card: a real screenshot in place of the veiled screen, and a link to the game page. */
-.side-game__screen img {
+.side-game__art--phone .side-game__screen--shot {
+  width: min(100%, 13rem);
+  aspect-ratio: auto; /* the frame follows the screenshot, so nothing is cropped */
+}
+.side-game__screen--shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+}
+.side-game__tape--low {
+  top: auto;
+  bottom: 9%;
 }
 .side-game__link {
   justify-self: start;
