@@ -15,17 +15,17 @@ const STEPS = [
   ['Hurry', 'Every basket refills the clock. The better you get, the less it gives back.'],
 ];
 
-// Names and effects as they read in the game.
+// Names and effects as they read in the game. The weights are the game's own chances (out of 1200).
 const SKILLS = [
-  ['heavy', 'Heavy', 'Jumps lower, baskets score double.'],
-  ['light', 'Light', 'Jumps higher, baskets score double.'],
-  ['bomb', 'Bomb', 'Score before it blows for 6 extra points.'],
-  ['mini', 'Mini', 'Smaller hoop, a Swish adds 8 points.'],
-  ['ghost', 'Ghost', 'The hoop fades, baskets add 4 points.'],
-  ['chaos', 'Chaos', 'More arrows jump higher, baskets add 4.'],
-  ['vampire', 'Vampire', 'Taps cost time, a Swish adds 5 points.'],
-  ['freeze', 'Freeze', 'The clock stops while you score.'],
-  ['assist', 'Assist', 'A hand grabs the ball and dunks it.'],
+  ['heavy', 'Heavy', 'Jumps lower, baskets score double.', 270],
+  ['light', 'Light', 'Jumps higher, baskets score double.', 270],
+  ['bomb', 'Bomb', 'Score before it blows for 6 extra points.', 120],
+  ['mini', 'Mini', 'Smaller hoop, a Swish adds 8 points.', 120],
+  ['ghost', 'Ghost', 'The hoop fades, baskets add 4 points.', 120],
+  ['chaos', 'Chaos', 'More arrows jump higher, baskets add 4.', 48],
+  ['vampire', 'Vampire', 'Taps cost time, a Swish adds 5 points.', 102],
+  ['freeze', 'Freeze', 'The clock stops while you score.', 102],
+  ['assist', 'Assist', 'A hand grabs the ball and dunks it.', 48],
 ];
 
 const COURTS = [
@@ -34,6 +34,46 @@ const COURTS = [
   ['sunset', 'Sunset', 'The ball drops through a red hoop on a warm amber court, with the words Clean shot below it'],
   ['neon', 'Neon', 'The ball drops through a pink hoop on a violet court, with the words On fire below it'],
 ];
+
+// The match wheel, drawn from the game's own sizes and colours (890 units across, centred on 0,0).
+const WHEEL_ORDER = ['light', 'heavy', 'bomb', 'vampire', 'chaos', 'mini', 'ghost', 'assist', 'freeze'];
+const WHEEL_COLORS = ['#fff0c9', '#c7d69c', '#ffb568', '#e4e7be', '#f6d198'];
+const WHEEL_TOTAL = SKILLS.reduce((sum, skill) => sum + skill[3], 0);
+
+/** Clockwise angle from the top, in degrees, to a point at `radius`. */
+const polar = (deg, radius) => {
+  const a = (deg * Math.PI) / 180;
+  return [Math.sin(a) * radius, -Math.cos(a) * radius].map((n) => n.toFixed(1));
+};
+
+function wheel(base) {
+  const image = (file, x, y, w, h = w) =>
+    `<image href="${media(base, file)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" />`;
+  let edge = (-180 * SKILLS.find(([id]) => id === WHEEL_ORDER[0])[3]) / WHEEL_TOTAL;
+  const slices = WHEEL_ORDER.map((id, i) => {
+    const span = (360 * SKILLS.find((skill) => skill[0] === id)[3]) / WHEEL_TOTAL;
+    const start = edge;
+    edge += span;
+    const radius = 890 * (span < 25 ? 0.32 : 0.28);
+    const size = Math.min(1.94 * radius * Math.sin((span * Math.PI) / 360), 178) * 0.847;
+    const [px, py] = polar(start, 399);
+    return {
+      slice: `<path d="M0 0L${polar(start, 400.5).join(' ')}A400.5 400.5 0 0 1 ${polar(edge, 400.5).join(' ')}Z" fill="${WHEEL_COLORS[i % 5]}" />`,
+      seam: `<path d="M0 0L${polar(start, 400.5).join(' ')}" stroke="#222912" stroke-width="10" />`,
+      peg: image('wheel-pin', px - 19, py - 19, 38),
+      icon: `<g transform="translate(${polar(start + span / 2, radius).join(' ')})"><g data-slice="${id}" data-start="${start}" data-span="${span}">${image(`skill-${id}`, -size / 2, -size / 2, size)}</g></g>`,
+    };
+  });
+  const layer = (name) => slices.map((s) => s[name]).join('');
+  return `<svg viewBox="-445 -481 890 928" aria-hidden="true" focusable="false">
+      <circle r="445" fill="#3c4725" />
+      <circle r="418" fill="none" stroke="#bbc295" stroke-width="16" stroke-dasharray="4 39.773" stroke-dashoffset="2" />
+      <circle r="411.5" fill="#a3ac67" /><circle r="407.5" fill="#222912" />
+      <g data-rotor>${layer('slice')}${layer('seam')}${layer('icon')}${layer('peg')}</g>
+      <circle r="95.5" fill="#222912" /><circle r="89" fill="#fff0c7" /><circle r="82.5" fill="#222912" />${image('wheel-ball', -80, -80, 160)}
+      <g data-pointer>${image('wheel-pointer', -39, -422.8, 78)}</g>${image('wheel-pin', -39.5, -479.5, 79)}
+    </svg>`;
+}
 
 const media = (base, file) => `${base}media/${SWISH_SLUG}/${file}.webp`;
 
@@ -69,10 +109,14 @@ export function swishPage(cfg, base) {
       <h2 class="section-title" id="wheel-title">Then the wheel spins.</h2>
       <p class="swish-text">Mid-round, the match wheel hands you a new skill and the rules change. Some help. Some only look like they do.</p>
     </div>
-    <img class="swish-wheel__art" src="${media(base, 'match-wheel')}" alt="The match wheel, split into nine skills" width="888" height="918" loading="lazy" decoding="async" />
+    <div class="swish-wheel__art" data-wheel>${wheel(base)}</div>
+    <div class="swish-wheel__controls">
+      <button class="btn btn--light" type="button" data-spin><span class="btn__fill" aria-hidden="true"></span>Spin the wheel</button>
+      <p class="swish-wheel__result" role="status" data-result>Thin slices are rare, same as in the game.</p>
+    </div>
   </div>
   <ul class="swish-skills">${SKILLS.map(
-    ([id, name, text]) => `<li>
+    ([id, name, text]) => `<li data-skill="${id}">
       <img src="${media(base, `skill-${id}`)}" alt="" width="208" height="208" loading="lazy" decoding="async" />
       <div><h3 class="swish-skills__name">${name}</h3><p>${text}</p></div>
     </li>`,
@@ -81,8 +125,9 @@ export function swishPage(cfg, base) {
 
 <section class="container swish-block" aria-labelledby="courts-title">
   <h2 class="section-title" id="courts-title">Four courts. Same hoop. New excuses.</h2>
-  <ul class="swish-courts" tabindex="0" aria-label="Courts">${COURTS.map(
-    ([id, name, alt]) => `<li><figure>${phone(base, `court-${id}`, alt)}<figcaption>${name}</figcaption></figure></li>`,
+  <p class="swish-text swish-courts__hint">Tap a court and this page moves in.</p>
+  <ul class="swish-courts">${COURTS.map(
+    ([id, name, alt]) => `<li><button class="swish-court" type="button" aria-pressed="false" data-pick-court="${id}">${phone(base, `court-${id}`, alt)}<span class="swish-court__name">${name}</span></button></li>`,
   ).join('')}</ul>
 </section>
 

@@ -40,3 +40,5 @@ if (document.querySelector('[data-hero]')) {
     console.warn(err);
   });
 }
+
+if (document.querySelector('[data-wheel]')) import('./swish.js').then(({ initSwish }) => initSwish({ reduced }));
