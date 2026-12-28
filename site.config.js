@@ -80,10 +80,17 @@ export default {
     {
       slug: 'swish-happens',
       title: 'Swish Happens',
-      genre: '',
+      genre: 'One-tap basketball',
       status: 'In development',
       platforms: ['iOS', 'Android'],
-      teaser: '',
+      teaser: 'One tap. One hoop. The clock is not your friend.',
+      // The game's own page, and the screenshot shown on its home page card.
+      page: 'swish-happens/',
+      shot: 'media/swish-happens/hero.webp',
+      // Real store URLs, e.g. 'https://play.google.com/store/apps/details?id=...' and
+      // 'https://apps.apple.com/app/id0000000000'. While empty, each store stays locked as "Coming soon".
+      googlePlayUrl: '',
+      appStoreUrl: '',
     },
   ],
 

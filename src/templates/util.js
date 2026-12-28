@@ -31,3 +31,27 @@ export const lockIcon = `<svg class="icon icon--lock" viewBox="0 0 24 24" aria-h
 
 /** Opens in a new tab without leaking the opener or referrer details. */
 export const extAttrs = 'target="_blank" rel="noopener noreferrer"';
+
+/** Store call-to-action: a live link once `url` is set, a locked "Coming soon" block until then. */
+export function storeCta({ title, store, the = '', state, url }) {
+  const href = safeUrl(url);
+  if (href) {
+    return `<a class="steam steam--live" href="${esc(href)}" ${extAttrs}>
+      <span class="steam__label">${store}</span>
+      <span class="steam__state">View ${esc(title)} on ${the}${store}${externalIcon}</span>
+      <span class="visually-hidden"> (opens in a new tab)</span>
+    </a>`;
+  }
+  // Locked state: deliberately not a link or a button, so it can never be activated.
+  return `<div class="steam steam--locked" data-steam-locked>
+      <p class="visually-hidden">${esc(title)} on ${the}${store}: coming soon. The store page is not available yet.</p>
+      <div class="steam__inner" aria-hidden="true">
+        <span class="steam__label">${store}</span>
+        <span class="steam__state">${lockIcon}${state}</span>
+        <span class="steam__blur">${esc(title)}</span>
+      </div>
+      <div class="steam__tape" aria-hidden="true">
+        <div class="steam__tape-track" data-tape>${'<span>Coming soon</span>'.repeat(8)}</div>
+      </div>
+    </div>`;
+}

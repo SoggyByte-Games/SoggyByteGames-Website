@@ -1397,3 +1397,191 @@
   color: var(--paper-2);
   font-size: 1.15rem;
 }
+
+/* =========================================================
+   GAME PAGE (Swish Happens)
+   ========================================================= */
+.phone {
+  width: min(100%, 21rem);
+  border: 8px solid var(--ink-3);
+  border-radius: 2.5rem;
+  outline: 1px solid var(--line-on-ink);
+  overflow: hidden;
+}
+.phone img {
+  width: 100%;
+  height: auto;
+}
+.swish-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4rem));
+}
+.swish-hero__copy {
+  width: 100%;
+  display: grid;
+  gap: 1.75rem;
+}
+.swish-hero .kicker {
+  color: var(--fog);
+}
+.swish-hero__logo img {
+  width: min(100%, 34rem);
+  height: auto;
+}
+.swish-hero__line {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--paper-2);
+}
+.stores {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+.stores .steam {
+  min-height: 6rem;
+  border-radius: 2rem;
+}
+.stores .steam__inner,
+.stores .steam--live {
+  grid-template-columns: 1fr;
+  align-content: center;
+  gap: 0.25rem;
+  padding: 1rem clamp(1.25rem, 3vw, 2rem);
+}
+.stores .steam__label {
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  white-space: nowrap;
+}
+.stores .steam__state {
+  font-size: 0.72rem;
+}
+.stores .steam__blur {
+  display: none;
+}
+.stores .steam__tape {
+  left: 50%;
+  top: 50%;
+}
+.swish-block {
+  padding-top: clamp(5rem, 11vw, 9rem);
+}
+.swish-block:last-child {
+  padding-bottom: clamp(5rem, 10vw, 8rem);
+}
+.swish-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem var(--gutter);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.swish-steps li {
+  border-top: 1px solid var(--line-on-ink);
+  padding-top: 1.25rem;
+  color: var(--paper-2);
+}
+.swish-steps__name,
+.swish-skills__name {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+.swish-steps__name {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  margin-bottom: 0.5rem;
+}
+.swish-wheel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.swish-wheel__copy {
+  width: 100%;
+}
+.swish-wheel__art {
+  width: min(100%, 27rem);
+  height: auto;
+}
+.swish-text {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  color: var(--paper-2);
+}
+.swish-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0 var(--gutter);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.swish-skills li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line-on-ink);
+  color: var(--paper-2);
+  line-height: 1.45;
+}
+.swish-skills img {
+  width: 100%;
+  height: auto;
+}
+.swish-skills__name {
+  font-size: 1.1rem;
+}
+.swish-courts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.swish-courts .phone {
+  border-width: 5px;
+  border-radius: 1.75rem;
+}
+.swish-courts figcaption {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.swish-more {
+  margin-top: 3rem;
+}
+@media (max-width: 899px) {
+  .swish-hero,
+  .swish-wheel {
+    grid-template-columns: 1fr;
+  }
+  /* Courts become a swipeable strip that runs to the screen edge. */
+  .swish-courts {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(62vw, 15rem);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+  }
+  .swish-courts li {
+    scroll-snap-align: start;
+  }
+}
+
+/* Home card: a real screenshot in place of the veiled screen, and a link to the game page. */
+.side-game__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.side-game__link {
+  justify-self: start;
+}

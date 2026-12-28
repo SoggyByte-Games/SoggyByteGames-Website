@@ -6,6 +6,7 @@ import siteConfig from './site.config.js';
 import { head, header, footer, BOOT_SCRIPT, LEGAL_PAGES } from './src/templates/layout.js';
 import { home } from './src/templates/home.js';
 import { legalPage, legalMeta } from './src/templates/legal.js';
+import { swishPage, swishMeta, SWISH_SLUG } from './src/templates/swish.js';
 
 // Set BASE_PATH when the site is served from a sub-path,
 // e.g. https://<user>.github.io/<repo>/ (the Pages workflow sets this automatically).
@@ -14,6 +15,7 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 
 const PAGE_META = {
   home: { path: '/' },
+  [`game:${SWISH_SLUG}`]: swishMeta,
   404: { title: 'Page not found', path: '/404.html', noindex: true },
 };
 
@@ -52,6 +54,7 @@ function sitePages() {
           .replace('<!--@footer-->', footer(siteConfig, base, { onHome }));
         if (onHome) out = out.replace('<!--@page home-->', home(siteConfig));
         if (legalSlug) out = out.replace(`<!--@page ${page}-->`, legalPage(siteConfig, base, legalSlug));
+        if (page === `game:${SWISH_SLUG}`) out = out.replace(`<!--@page ${page}-->`, swishPage(siteConfig, base));
         if (page === '404') out = out.replace('<!--@page 404-->', '');
         if (isBuild) {
           out = out.replace(
@@ -65,7 +68,7 @@ function sitePages() {
     generateBundle() {
       const site = (siteConfig.studio.siteUrl || '').replace(/\/$/, '');
       if (!site) return;
-      const paths = ['/', ...LEGAL_PAGES.map((p) => `/${p.slug}/`)];
+      const paths = ['/', `/${SWISH_SLUG}/`, ...LEGAL_PAGES.map((p) => `/${p.slug}/`)];
       const urls = paths.map((p) => `  <url><loc>${site}${p}</loc></url>`).join('\n');
       this.emitFile({
         type: 'asset',
@@ -93,6 +96,7 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         notFound: resolve(root, '404.html'),
+        [SWISH_SLUG]: resolve(root, `${SWISH_SLUG}/index.html`),
         ...Object.fromEntries(
           LEGAL_PAGES.map((p) => [p.slug, resolve(root, `${p.slug}/index.html`)]),
         ),
