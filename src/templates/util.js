@@ -32,6 +32,10 @@ export const lockIcon = `<svg class="icon icon--lock" viewBox="0 0 24 24" aria-h
 /** Opens in a new tab without leaking the opener or referrer details. */
 export const extAttrs = 'target="_blank" rel="noopener noreferrer"';
 
+/** A 9:16 game screenshot in a phone frame. */
+export const phone = (src, alt, eager = false) =>
+  `<div class="phone"><img src="${src}" alt="${esc(alt)}" width="648" height="1152" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>`;
+
 /** Store call-to-action: a live link once `url` is set, a locked "Coming soon" block until then. */
 export function storeCta({ title, store, the = '', state, url }) {
   const href = safeUrl(url);

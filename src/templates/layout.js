@@ -13,6 +13,9 @@ export const LEGAL_PAGES = [
 export const BOOT_SCRIPT =
   "(function(d){var c=d.classList;c.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('reduced-motion');setTimeout(function(){if(!window.__sb)c.remove('js')},4000)})(document.documentElement);";
 
+/** Inline because the browser decides on the fade before the stylesheet is sure to have loaded. */
+const PAGE_FADE = '@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}';
+
 function navItems(cfg, base, onHome) {
   const p = onHome ? '' : base;
   const items = [{ href: `${p}#games`, label: 'Games' }];
@@ -34,8 +37,8 @@ export function head(cfg, base, page) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="theme-color" content="#0b0b0c" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="${page.themeColor || '#0b0b0c'}" />
+<meta name="color-scheme" content="${page.colorScheme || 'dark'}" />
 ${page.noindex ? '<meta name="robots" content="noindex" />' : ''}
 ${url ? `<link rel="canonical" href="${esc(url)}" />` : ''}
 <meta property="og:type" content="website" />
@@ -52,6 +55,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
+<style>${PAGE_FADE}</style>
 <script>${BOOT_SCRIPT}</script>`;
 }
 

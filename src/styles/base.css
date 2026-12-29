@@ -171,6 +171,11 @@ button {
   flex: none;
 }
 
+/* ---------- Page changes: the opt-in is inline in head() (layout.js) ---------- */
+::view-transition-group(root) {
+  animation-duration: 0.5s;
+}
+
 /* ---------- Shared type ---------- */
 .kicker {
   display: flex;

@@ -990,13 +990,35 @@
   gap: 1rem;
   min-width: 0;
 }
+/* Label and title stay on one line and the teaser always gets two, so the cards line up. */
+.side-game__body {
+  container-type: inline-size;
+}
 .side-game__body .game__index {
+  flex-wrap: nowrap;
   margin-bottom: 0;
+  white-space: nowrap;
+}
+.side-game__body .game__genre {
+  flex: 1;
+  min-width: 0;
+}
+.side-game__body .game__genre::before {
+  flex: 0 1 2rem;
+}
+@container (max-width: 18rem) {
+  .side-game__body .game__index {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .side-game__body .game__genre::before {
+    display: none;
+  }
 }
 .side-game__title {
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  font-size: clamp(1rem, 10.2cqi, 2.1rem);
   line-height: 1;
   letter-spacing: -0.05em;
   overflow-wrap: break-word;
@@ -1006,6 +1028,7 @@
   color: var(--paper-2);
 }
 .side-game__teaser {
+  min-height: 2lh;
   color: var(--paper-2);
   line-height: 1.55;
   text-wrap: pretty;
@@ -1399,7 +1422,7 @@
 }
 
 /* =========================================================
-   GAME PAGE (Swish Happens)
+   GAME PAGES (Swish Happens, Purrzzle)
    ========================================================= */
 .phone {
   width: min(100%, 21rem);
@@ -1647,6 +1670,79 @@ body[data-court='neon'] {
   --ink-3: #301a44;
   --accent: #ff6fd0;
 }
+/* Purrzzle: the picked cat does the same with its fur. */
+.purr-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 2rem var(--gutter);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.purr-cats .swish-court {
+  text-align: center;
+}
+.purr-cats img {
+  margin-inline: auto;
+  width: min(100%, 9rem);
+  height: auto;
+  transition: transform 0.3s var(--ease-out);
+}
+.purr-cats [aria-pressed='true'] img {
+  transform: translateY(-0.5rem) scale(1.06);
+}
+/* Purrzzle runs on the site's paper, with the game's pink rising from the foot of the screen. */
+html.page-purrzzle {
+  color-scheme: light;
+}
+.page-purrzzle body {
+  --ink: #f1ede6;
+  --ink-2: #fbf8f3;
+  --ink-3: #fff;
+  --paper: #35161e;
+  --paper-2: #5c333b;
+  --fog: #5f323b;
+  --accent: #9c1c48;
+  --blush: #f6bac6;
+  --line-on-ink: rgb(53 22 30 / 0.2);
+}
+.page-purrzzle body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--blush);
+  mask-image: linear-gradient(to top, #000, transparent 80%);
+  transition: background-color 0.6s var(--ease-out);
+}
+.page-purrzzle .site-footer {
+  background: none;
+}
+.page-purrzzle .phone {
+  box-shadow: 0 24px 60px -24px rgb(53 22 30 / 0.45);
+}
+.page-purrzzle .steam__tape {
+  box-shadow: 0 10px 24px -12px rgb(53 22 30 / 0.5);
+}
+.page-purrzzle body[data-court='orange'] {
+  --accent: #873a0a;
+  --blush: #f6ba7e;
+}
+.page-purrzzle body[data-court='gray'] {
+  --accent: #5f4453;
+  --blush: #c6bac6;
+}
+.page-purrzzle body[data-court='cream'] {
+  --accent: #7f4a2c;
+  --blush: #f6ded2;
+}
+.page-purrzzle body[data-court='purple'] {
+  --accent: #6a3375;
+  --blush: #d2aed2;
+}
+.page-purrzzle body[data-court='pink'] {
+  --accent: #86143c;
+  --blush: #f6a2b4;
+}
 .swish-more {
   margin-top: 3rem;
 }
@@ -1668,6 +1764,29 @@ body[data-court='neon'] {
   }
   .swish-courts li {
     scroll-snap-align: start;
+  }
+}
+/* Small screens: the opening is centred, and Purrzzle's four screens sit two by two. */
+@media (max-width: 899px) {
+  .swish-hero__copy {
+    justify-items: center;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .swish-hero__logo img {
+    margin-inline: auto;
+  }
+  .stores {
+    width: 100%;
+    text-align: left;
+  }
+  .page-purrzzle .swish-courts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 15rem));
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
   }
 }
 

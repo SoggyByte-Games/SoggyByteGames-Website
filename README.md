@@ -39,7 +39,7 @@ not focusable, and announced to screen readers as "coming soon".
 
 ### Turning on the Google Play and App Store links
 
-Set `googlePlayUrl` and `appStoreUrl` on the Swish Happens entry in `games`. Each one works like
+Set `googlePlayUrl` and `appStoreUrl` on the Swish Happens or Purrzzle entry in `games`. Each one works like
 the Steam link and can be switched on separately.
 
 ### Adding team members, news, socials

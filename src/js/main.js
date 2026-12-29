@@ -41,4 +41,4 @@ if (document.querySelector('[data-hero]')) {
   });
 }
 
-if (document.querySelector('[data-wheel]')) import('./swish.js').then(({ initSwish }) => initSwish({ reduced }));
+if (document.querySelector('[data-pick-court]')) import('./swish.js').then(({ initSwish }) => initSwish({ reduced }));
