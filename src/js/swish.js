@@ -1,4 +1,4 @@
-/** Swish Happens page: the match wheel spins, and picking a court repaints the page. */
+/** Game pages: the Swish Happens match wheel spins, and picking a court or a cat repaints the page. */
 
 // Motion copied from the game: a fast spin that crawls to a peg, waits, then slips past it or rolls back.
 const SLOW = 2;
@@ -124,6 +124,7 @@ function initCourts() {
 }
 
 export function initSwish({ reduced }) {
-  initWheel(document.querySelector('[data-wheel]'), reduced);
+  const wheel = document.querySelector('[data-wheel]');
+  if (wheel) initWheel(wheel, reduced);
   initCourts();
 }

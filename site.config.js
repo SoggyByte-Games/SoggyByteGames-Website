@@ -19,7 +19,7 @@ export default {
     location: 'Istanbul, Türkiye',
     // Shown in search results and link previews.
     description:
-      'SoggyByte Games is an Istanbul-based game studio. DoNOTSpill, a two-player co-op delivery game, is coming soon to Steam; Purzzle and Swish Happens are coming to iOS and Android.',
+      'SoggyByte Games is an Istanbul-based game studio. DoNOTSpill, a two-player co-op delivery game, is coming soon to Steam; Purrzzle and Swish Happens are coming to iOS and Android.',
   },
 
   contact: {
@@ -69,13 +69,17 @@ export default {
     // Mobile games (iOS and Android). Fill in `genre` and `teaser` once they can be made public.
     // A game with an empty `title` is shown as "Unannounced", with platform and status only.
     {
-      slug: 'purzzle',
-      title: 'Purzzle',
-      genre: '',
+      slug: 'purrzzle',
+      title: 'Purrzzle',
+      genre: 'Cozy cat match-3',
       status: 'In development',
       platforms: ['iOS', 'Android'],
       // One short public sentence. Shown on the card when set.
-      teaser: '',
+      teaser: 'Match the cats. Mind the fluffy one, it explodes.',
+      page: 'purrzzle/',
+      shot: 'media/purrzzle/hero.webp',
+      googlePlayUrl: '',
+      appStoreUrl: '',
     },
     {
       slug: 'swish-happens',

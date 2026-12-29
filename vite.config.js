@@ -7,15 +7,19 @@ import { head, header, footer, BOOT_SCRIPT, LEGAL_PAGES } from './src/templates/
 import { home } from './src/templates/home.js';
 import { legalPage, legalMeta } from './src/templates/legal.js';
 import { swishPage, swishMeta, SWISH_SLUG } from './src/templates/swish.js';
+import { purrzzlePage, purrzzleMeta, PURRZZLE_SLUG } from './src/templates/purrzzle.js';
 
 // Set BASE_PATH when the site is served from a sub-path,
 // e.g. https://<user>.github.io/<repo>/ (the Pages workflow sets this automatically).
 const base = process.env.BASE_PATH || '/';
 const root = fileURLToPath(new URL('.', import.meta.url));
 
+const GAME_PAGES = { [SWISH_SLUG]: swishPage, [PURRZZLE_SLUG]: purrzzlePage };
+
 const PAGE_META = {
   home: { path: '/' },
   [`game:${SWISH_SLUG}`]: swishMeta,
+  [`game:${PURRZZLE_SLUG}`]: purrzzleMeta,
   404: { title: 'Page not found', path: '/404.html', noindex: true },
 };
 
@@ -47,6 +51,7 @@ function sitePages() {
         const page = html.match(/<!--@page (\S+)-->/)?.[1] ?? 'home';
         const onHome = page === 'home';
         const legalSlug = page.startsWith('legal:') ? page.slice(6) : null;
+        const gameSlug = page.startsWith('game:') ? page.slice(5) : null;
         const meta = legalSlug ? legalMeta(legalSlug) : PAGE_META[page];
         let out = html
           .replace('<!--@head-->', head(siteConfig, base, meta))
@@ -54,7 +59,7 @@ function sitePages() {
           .replace('<!--@footer-->', footer(siteConfig, base, { onHome }));
         if (onHome) out = out.replace('<!--@page home-->', home(siteConfig));
         if (legalSlug) out = out.replace(`<!--@page ${page}-->`, legalPage(siteConfig, base, legalSlug));
-        if (page === `game:${SWISH_SLUG}`) out = out.replace(`<!--@page ${page}-->`, swishPage(siteConfig, base));
+        if (gameSlug) out = out.replace(`<!--@page ${page}-->`, GAME_PAGES[gameSlug](siteConfig, base));
         if (page === '404') out = out.replace('<!--@page 404-->', '');
         if (isBuild) {
           out = out.replace(
@@ -68,7 +73,7 @@ function sitePages() {
     generateBundle() {
       const site = (siteConfig.studio.siteUrl || '').replace(/\/$/, '');
       if (!site) return;
-      const paths = ['/', `/${SWISH_SLUG}/`, ...LEGAL_PAGES.map((p) => `/${p.slug}/`)];
+      const paths = ['/', ...Object.keys(GAME_PAGES).map((slug) => `/${slug}/`), ...LEGAL_PAGES.map((p) => `/${p.slug}/`)];
       const urls = paths.map((p) => `  <url><loc>${site}${p}</loc></url>`).join('\n');
       this.emitFile({
         type: 'asset',
@@ -96,7 +101,9 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         notFound: resolve(root, '404.html'),
-        [SWISH_SLUG]: resolve(root, `${SWISH_SLUG}/index.html`),
+        ...Object.fromEntries(
+          Object.keys(GAME_PAGES).map((slug) => [slug, resolve(root, `${slug}/index.html`)]),
+        ),
         ...Object.fromEntries(
           LEGAL_PAGES.map((p) => [p.slug, resolve(root, `${p.slug}/index.html`)]),
         ),

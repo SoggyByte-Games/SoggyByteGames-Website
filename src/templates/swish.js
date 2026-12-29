@@ -1,4 +1,4 @@
-import { esc, safeUrl, arrowIcon, storeCta } from './util.js';
+import { esc, safeUrl, arrowIcon, storeCta, phone } from './util.js';
 
 export const SWISH_SLUG = 'swish-happens';
 
@@ -77,9 +77,6 @@ function wheel(base) {
 
 const media = (base, file) => `${base}media/${SWISH_SLUG}/${file}.webp`;
 
-const phone = (base, file, alt, eager = false) =>
-  `<div class="phone"><img src="${media(base, file)}" alt="${esc(alt)}" width="648" height="1152" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>`;
-
 export function swishPage(cfg, base) {
   const game = cfg.games.find((g) => g.slug === SWISH_SLUG);
   const email = safeUrl(`mailto:${cfg.contact.email}`);
@@ -93,7 +90,7 @@ export function swishPage(cfg, base) {
       ${storeCta({ title: game.title, store: 'App Store', the: 'the ', state: 'iPhone', url: game.appStoreUrl })}
     </div>
   </div>
-  ${phone(base, 'hero', 'A burning bomb ball drops through the hoop, with the word Perfect and a times six combo below it', true)}
+  ${phone(media(base, 'hero'), 'A burning bomb ball drops through the hoop, with the word Perfect and a times six combo below it', true)}
 </section>
 
 <section class="container swish-block" aria-labelledby="play-title">
@@ -127,7 +124,7 @@ export function swishPage(cfg, base) {
   <h2 class="section-title" id="courts-title">Four courts. Same hoop. New excuses.</h2>
   <p class="swish-text swish-courts__hint">Tap a court and this page moves in.</p>
   <ul class="swish-courts">${COURTS.map(
-    ([id, name, alt]) => `<li><button class="swish-court" type="button" aria-pressed="false" data-pick-court="${id}">${phone(base, `court-${id}`, alt)}<span class="swish-court__name">${name}</span></button></li>`,
+    ([id, name, alt]) => `<li><button class="swish-court" type="button" aria-pressed="false" data-pick-court="${id}">${phone(media(base, `court-${id}`), alt)}<span class="swish-court__name">${name}</span></button></li>`,
   ).join('')}</ul>
 </section>
 
